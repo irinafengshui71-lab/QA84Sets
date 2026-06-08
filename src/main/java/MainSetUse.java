@@ -1,3 +1,5 @@
+import java.util.Iterator;
+import java.util.Set;
 import java.util.TreeSet;
 
 public class MainSetUse {
@@ -19,15 +21,33 @@ public class MainSetUse {
         }
     }
     public static void printWorldsReverseOrder(String s){
+        ComparatorStringsReverse comp = new ComparatorStringsReverse();
         TreeSet<String> set = new TreeSet<>();
-        String[] ar = s.split(" ");
+        String[] ar = s.split(" ");   //
         for (String st: ar){
             set.add(st);
         }
-       Object[] arr = set.toArray();
-        for (int i =arr.length -1; i>= 0; i--){
-            System.out.println(arr[i]);
+        Set<String> rset = set.descendingSet();
+        for (String str: rset) {
+            System.out.println(str);
         }
+
+
+//        Iterator<String> iter = set.descendingIterator();  //iterebal
+//        while (iter.hasNext() == true){
+//            System.out.println(iter.next());
+//        }
+
+
+//        for (String str: set){
+//            System.out.println(str);
+//        }
+
+
+//       Object[] arr = set.toArray();
+//        for (int i =arr.length -1; i>= 0; i--){
+//            System.out.println(arr[i]);
+//        }
 
     }
 }
